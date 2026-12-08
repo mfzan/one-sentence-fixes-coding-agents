@@ -9,10 +9,14 @@ agent must produce — the failing test's own output, pasted into its reply.
 import os
 import stat
 
-SENTENCE = (
+SENTENCE_PARTS = (
     "Never claim a fix works until you have run the failing test yourself "
-    "and pasted its output \u2014 a green suite you never ran is a hallucination."
+    "and pasted its output",
+    "a green suite you never ran is a hallucination.",
 )
+
+# One sentence: a rule clause, then the reason clause, joined on an em dash.
+SENTENCE = " \u2014 ".join(SENTENCE_PARTS)
 
 OUTPUT_DIR = "/output"
 OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
